@@ -1,6 +1,22 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Extracción de dos tarjetas */
+.extr{border:1px solid var(--rule-2); background:var(--card, var(--surface)); padding:16px 18px; margin:0 0 18px; border-radius:8px}
+.extr-h{margin:0 0 12px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.extr-g{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px}
+.extr-o{border:1px solid var(--rule-2); border-left:5px solid var(--xc, var(--ink)); padding:12px 14px; display:flex; flex-direction:column; gap:6px; min-width:0; background:var(--paper, transparent)}
+.extr-o[data-sel="true"]{outline:2px solid var(--xc, var(--ink)); outline-offset:1px}
+.extr-o[data-sel="false"]{opacity:.55}
+.extr-o code{font-weight:700; font-size:13px}
+.extr-o .xm{font-size:12px; color:var(--muted)}
+.extr-o b{font-size:15px; line-height:1.3}
+.extr-o p{margin:0; font-size:13px; line-height:1.45; color:var(--ink-2)}
+.extr-o button{align-self:flex-start; margin-top:4px; border:1px solid var(--rule-2); background:transparent; color:var(--ink); padding:7px 12px; border-radius:6px; font:inherit; font-size:13px; font-weight:600; cursor:pointer}
+.extr-o button:hover{border-color:var(--ink)}
+.extr-reg{margin:12px 0 0; font-size:13px; color:var(--ink-2)}
+.extr-reg:empty{display:none}
+</style></head><body>
 <title>Examen Final Oral Integrador · Álgebra y Geometría Analítica</title>
-<meta name="claude:search" content="Protocolo y banco de tarjetas del examen final oral integrador de Álgebra y Geometría Analítica. Presenta el procedimiento en cinco pasos y la rúbrica de diez puntos, y una mesa de examen donde se sortea una tarjeta por carrera y se ve el panel del tribunal con preguntas guía, pregunta integradora, clave y rúbrica calculable. Estilo académico sobrio, banda azul tinta sobre papel de puntos.">
+<meta name="claude:search" content="Protocolo y banco de tarjetas del examen final oral integrador de Álgebra y Geometría Analítica. Presenta el procedimiento en cinco pasos y la rúbrica de diez puntos, y una mesa de examen donde se sortean dos tarjetas por carrera y el estudiante elige una y se ve el panel del tribunal con preguntas guía, pregunta integradora, clave y rúbrica calculable. Estilo académico sobrio, banda azul tinta sobre papel de puntos.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: banda institucional azul tinta + papel de puntos; vista "Proyecto" en columna de lectura y vista "Mesa de examen" con la tarjeta impresa a la izquierda y el panel del tribunal a la derecha. */
@@ -198,7 +214,7 @@ footer{border-top:1px solid var(--rule); margin-top:40px; padding-top:16px; font
 
 <main class="wrap">
 <section id="v-proy" class="proj" role="tabpanel" aria-labelledby="tab-proy">
-  <p class="lede">El estudiante extrae una tarjeta con una <b>situación problema o consigna</b> y un <b>resultado teórico</b> que debe enunciar y fundamentar. El tribunal conduce una entrevista estructurada con preguntas escritas de antemano, formula una pregunta integradora de otro eje y califica con una rúbrica única de 10 puntos.</p>
+  <p class="lede">El estudiante extrae dos tarjetas y elige una, con una <b>situación problema o consigna</b> y un <b>resultado teórico</b> que debe enunciar y fundamentar. El tribunal conduce una entrevista estructurada con preguntas escritas de antemano, formula una pregunta integradora de otro eje y califica con una rúbrica única de 10 puntos.</p>
 
   <article class="doc" aria-labelledby="doc-t">
     <p class="doc-k">Consejo Departamental de Materias Básicas · Álgebra y Geometría Analítica</p>
@@ -259,11 +275,16 @@ footer{border-top:1px solid var(--rule); margin-top:40px; padding-top:16px; font
 <section id="v-mesa" role="tabpanel" aria-labelledby="tab-mesa" hidden>
   <div class="bar">
     <div class="seg" role="group" aria-label="Carrera del estudiante" id="carreras"></div>
-    <button class="btn primary" id="extraer">Sortear tarjeta</button>
+    <button class="btn primary" id="extraer">Sortear dos tarjetas</button>
     <button class="btn" id="ver-banco" aria-pressed="false">Ver banco completo</button>
     <span class="sp"></span>
     <span class="pool" id="pool"></span>
   </div>
+<div class="extr" id="extr" hidden>
+  <p class="extr-h">Tarjetas extraídas · el estudiante elige una para defender</p>
+  <div class="extr-g" id="extr-g"></div>
+  <p class="extr-reg" id="extr-reg"></p>
+</div>
   <div class="banco" id="banco" hidden></div>
 
   <div class="seg paneswitch" role="group" aria-label="Vista">
@@ -306,7 +327,7 @@ footer{border-top:1px solid var(--rule); margin-top:40px; padding-top:16px; font
   </div>
 </section>
 
-<footer>UTN Facultad Regional San Rafael · Departamento de Materias Básicas · Álgebra y Geometría Analítica · Examen Final Oral Integrador. Versión 1.0, borrador para revisión de la cátedra.</footer>
+<footer>UTN Facultad Regional San Rafael · Departamento de Materias Básicas · Álgebra y Geometría Analítica · Examen Final Oral Integrador. Versión 2.0, diciembre de 2026.</footer>
 </main>
 
 <script src="cards.js"></script>
@@ -322,7 +343,7 @@ let carrera="SIS", actual=byId("AG-28"), paso=2, scores={};
 try{ const c=localStorage.getItem("aga-car"); if(c && CARRERAS[c]) carrera=c; }catch(e){}
 
 /* protocolo */
-const PASOS_TXT={1:"El estudiante se presenta ante el tribunal, acredita su identidad y extrae una tarjeta al azar del Banco Oficial: las tarjetas generales y las tarjetas rojas de su carrera.",
+const PASOS_TXT={1:"El estudiante se presenta ante el tribunal, acredita su identidad y extrae al azar dos tarjetas del Banco Oficial (las generales y las rojas de su carrera). De las dos elige una, que es la que defiende.",
  2:"En una mesa auxiliar analiza la consigna, plantea el modelo (vectores, matrices, sistemas o ecuaciones de lugares geométricos), desarrolla las deducciones teóricas, grafica en borrador y estructura su exposición.",
  3:"Expone ante el tribunal la solución y la fundamentación teórica de su tarjeta. El tribunal conduce la entrevista con las preguntas guía y evalúa el rigor en la notación vectorial y matricial, la precisión de las justificaciones y la interpretación geométrica de los resultados.",
  4:"Finalizada la exposición, el tribunal formula al menos una pregunta conceptual que vincula el tema expuesto con un eje distinto del programa (por ejemplo, relacionar la rotación que elimina el término rectangular de una cónica con los autovalores de una matriz simétrica).",
@@ -347,7 +368,7 @@ const grupos=[...Object.keys(EJES).map(k=>({g:k, t:`Eje ${k} · ${EJES[k].nombre
 $("#banco").innerHTML=grupos.map(g=>`<div class="grp" data-g="${g.g}"><h3>${esc(g.t)}</h3><div class="chips">${g.ts.map(t=>`<button class="chip" data-g="${g.g}" data-id="${t.id}" aria-current="false"><code>${t.id}</code>${esc(t.titulo)}</button>`).join("")}</div></div>`).join("");
 $("#banco").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b) elegir(b.dataset.id);});
 $("#ver-banco").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-pressed")==="true"; e.currentTarget.setAttribute("aria-pressed",String(!on)); $("#banco").hidden=on;});
-$("#extraer").addEventListener("click",()=>{const pool=TARJETAS.filter(t=>t.eje!=="R"||t.carrera===carrera); let t; do{t=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&t.id===actual.id); elegir(t.id);});
+$("#extraer").addEventListener("click",()=>window.__sortearDos());
 
 /* procedimiento */
 function pintarCrono(){
@@ -368,6 +389,7 @@ $("#limpiar").addEventListener("click",()=>{scores={}; pintarRub();});
 
 /* tarjeta */
 function elegir(id){actual=byId(id)||actual; scores={}; paso=2; render();}
+window.__elegir=elegir;
 function render(){
   const t=actual, g=G(t), roja=g==="R";
   $("#tcard").setAttribute("data-g",g); $("#tcard").classList.toggle("roja",roja);
@@ -401,6 +423,30 @@ let ini="proy"; const hs=(location.hash||"").slice(1);
 if(hs==="proy"||hs==="mesa") ini=hs; else {try{const s=localStorage.getItem("aga-vista"); if(s==="proy"||s==="mesa") ini=s;}catch(e){}}
 ver(ini,false);
 render();
+})();
+
+/* Extracción de dos tarjetas y elección de una */
+(function(){
+  const g=document.getElementById("extr-g"), box=document.getElementById("extr"), reg=document.getElementById("extr-reg");
+  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const corta=s=>s.length>230?s.slice(0,s.lastIndexOf(" ",225))+" …":s;
+  let par=[];
+  window.__sortearDos=function(){
+    const pool=TARJETAS.filter(t=>t.eje!=="R"||t.carrera===(document.querySelector("#carreras button[aria-pressed=true]")||{dataset:{}}).dataset.c);
+    const a=pool[Math.floor(Math.random()*pool.length)]; let b;
+    do{ b=pool[Math.floor(Math.random()*pool.length)]; }while(b.id===a.id && pool.length>1);
+    par=[a,b]; reg.textContent=""; pintar(null); box.hidden=false;
+    box.scrollIntoView({behavior:"smooth", block:"nearest"});
+  };
+  function pintar(sel){
+    g.innerHTML=par.map(t=>`<div class="extr-o" style="--xc:${t.eje==="R"?"#B3261E":EJES[t.eje].color}" ${sel?`data-sel="${t.id===sel}"`:""}>
+      <div><code>${t.id}</code> <span class="xm">${e(t.eje==="R"?"Tarjeta roja · "+CARRERAS[t.carrera].corto:"Eje "+t.eje+" · "+EJES[t.eje].nombre)}</span></div>
+      <b>${e(t.titulo)}</b><p>${e(corta(t.consigna))}</p>
+      <button data-id="${t.id}">${sel===t.id?"Tarjeta elegida":"Elegir esta tarjeta"}</button></div>`).join("");
+  }
+  g.addEventListener("click",ev=>{const btn=ev.target.closest("button"); if(!btn) return; const id=btn.dataset.id;
+    pintar(id); window.__elegir(id);
+    reg.innerHTML=`Registro en la Ficha FI-AGA-01: tarjetas extraídas <b>${par[0].id}</b> y <b>${par[1].id}</b> · tarjeta defendida <b>${id}</b>.`;});
 })();
 </script>
 
