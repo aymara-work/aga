@@ -1,0 +1,407 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Examen Final Oral Integrador · Álgebra y Geometría Analítica</title>
+<meta name="claude:search" content="Protocolo y banco de tarjetas del examen final oral integrador de Álgebra y Geometría Analítica. Presenta el procedimiento en cinco pasos y la rúbrica de diez puntos, y una mesa de examen donde se sortea una tarjeta por carrera y se ve el panel del tribunal con preguntas guía, pregunta integradora, clave y rúbrica calculable. Estilo académico sobrio, banda azul tinta sobre papel de puntos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: banda institucional azul tinta + papel de puntos; vista "Proyecto" en columna de lectura y vista "Mesa de examen" con la tarjeta impresa a la izquierda y el panel del tribunal a la derecha. */
+:root{
+  --paper:#F6F7FA; --grid:#C9D1DE; --card:#FFFFFF; --panel:#EEF1F6; --sunk:#E6EAF1;
+  --ink:#161B24; --ink-2:#3A4352; --muted:#667085; --faint:#98A2B3; --rule:#D3D9E3; --rule-2:#B7C0CE;
+  --piz:#1F3A5F; --piz-ink:#FFFFFF; --piz-soft:#DCE5F2; --rojo:#B3261E; --rojo-soft:#F6E3E1; --focus:#2F6DB5;
+  --e1:#2E5E8C; --e2:#7A5A12; --e3:#2F7A6B; --e4:#8A4B2F; --e5:#6A4C93; --e6:#8C3B5E; --e7:#4E5D6C;
+  --c:var(--piz); --c-soft:var(--piz-soft);
+  --serif:"Lora",Georgia,serif; --sans:"Fira Sans",Arial,sans-serif; --mono:"Fira Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0F131A; --grid:#232B38; --card:#151A23; --panel:#181E28; --sunk:#1D2430;
+  --ink:#E6EAF0; --ink-2:#BCC4D0; --muted:#8C96A6; --faint:#667085; --rule:#262E3B; --rule-2:#344052;
+  --piz:#132640; --piz-ink:#E6EAF0; --piz-soft:#1E3352; --rojo:#E8837B; --rojo-soft:#2E1A18; --focus:#8DB8EC;
+  --e1:#86B3E0; --e2:#D9B35E; --e3:#7CC7B5; --e4:#DE9C7C; --e5:#B9A0E0; --e6:#DE98B4; --e7:#A9B4BE;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0F131A; --grid:#232B38; --card:#151A23; --panel:#181E28; --sunk:#1D2430;
+  --ink:#E6EAF0; --ink-2:#BCC4D0; --muted:#8C96A6; --faint:#667085; --rule:#262E3B; --rule-2:#344052;
+  --piz:#132640; --piz-ink:#E6EAF0; --piz-soft:#1E3352; --rojo:#E8837B; --rojo-soft:#2E1A18; --focus:#8DB8EC;
+  --e1:#86B3E0; --e2:#D9B35E; --e3:#7CC7B5; --e4:#DE9C7C; --e5:#B9A0E0; --e6:#DE98B4; --e7:#A9B4BE;
+  color-scheme:dark; }
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0; background-color:var(--paper);
+  background-image:radial-gradient(var(--grid) 1px, transparent 1.4px);
+  background-size:20px 20px; color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55}
+.wrap{max-width:1360px; margin:0 auto; padding-inline:22px}
+:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+button{font:inherit; cursor:pointer}
+[data-g="1"]{--c:var(--e1)} [data-g="2"]{--c:var(--e2)} [data-g="3"]{--c:var(--e3)} [data-g="4"]{--c:var(--e4)}
+[data-g="5"]{--c:var(--e5)} [data-g="6"]{--c:var(--e6)} [data-g="7"]{--c:var(--e7)} [data-g="R"]{--c:var(--rojo)}
+
+/* banda */
+.band{background:var(--piz); color:var(--piz-ink)}
+.band .wrap{padding-block:20px 0; display:grid; gap:6px}
+.inst{font-size:12px; letter-spacing:.02em; opacity:.85}
+.band h1{font-family:var(--serif); font-weight:700; font-size:clamp(26px,3.6vw,38px); line-height:1.1; margin:4px 0 0; text-wrap:balance}
+.band h1 small{display:block; font-family:var(--sans); font-size:14px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; opacity:.8; margin-bottom:4px}
+.views{display:flex; gap:4px; margin-top:16px}
+.views button{border:0; background:transparent; color:var(--piz-ink); opacity:.75; padding:10px 16px 12px; border-radius:8px 8px 0 0; font-weight:600; font-size:14px}
+.views button[aria-selected="true"]{background:var(--paper); color:var(--ink); opacity:1}
+
+main.wrap{padding-block:28px 60px}
+
+/* proyecto */
+[hidden]{display:none !important}
+.proj{max-width:860px; display:grid; grid-template-columns:minmax(0,1fr); gap:34px}
+.lede{font-family:var(--serif); font-size:clamp(19px,2.4vw,22px); line-height:1.5; margin:0; background:var(--card); padding:22px 24px; border-left:5px solid var(--piz); text-wrap:pretty}
+.sec h2{font-family:var(--sans); font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--piz); margin:0 0 12px}
+:root[data-theme="dark"] .sec h2{color:var(--focus)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sec h2{color:var(--focus)}}
+.sec p{margin:0 0 12px; color:var(--ink-2); max-width:68ch}
+.boxes{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.box{background:var(--card); border:1px solid var(--rule); padding:14px 16px; min-width:0}
+.box b{display:block; font-size:14px; margin-bottom:4px}
+.box span{font-size:13.5px; color:var(--ink-2)}
+.steps-list{list-style:none; padding:0; margin:0; display:grid; gap:6px}
+.steps-list li{display:grid; grid-template-columns:34px 1fr; gap:12px; background:var(--card); border:1px solid var(--rule); padding:10px 14px; align-items:baseline}
+.steps-list .n{font-family:var(--mono); font-weight:700; color:var(--piz)}
+:root[data-theme="dark"] .steps-list .n{color:var(--focus)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .steps-list .n{color:var(--focus)}}
+.steps-list b{display:block; font-size:14px}
+.steps-list span{font-size:13.5px; color:var(--ink-2)}
+.comp{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px}
+.comp div{background:var(--card); border:1px solid var(--rule); border-top:4px solid var(--c); padding:10px 12px; min-width:0}
+.comp small{display:block; font-family:var(--mono); font-size:11px; color:var(--c); font-weight:700}
+.comp b{font-size:13.5px; font-weight:600; display:block; line-height:1.3}
+.comp em{font-style:normal; font-size:12px; color:var(--muted)}
+.rubt{width:100%; border-collapse:collapse; background:var(--card); font-size:13.5px}
+.rubt th,.rubt td{border:1px solid var(--rule); padding:8px 10px; text-align:left}
+.rubt th{background:var(--sunk); font-size:12px; color:var(--ink-2)}
+.rubt td.n{font-family:var(--mono); text-align:center; font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.cta{display:inline-flex; align-items:center; gap:8px; background:var(--piz); color:var(--piz-ink); border:0; padding:12px 20px; border-radius:6px; font-weight:600}
+.doc{background:var(--card); border:1px solid var(--rule); border-top:5px solid var(--piz); padding:26px 28px; display:grid; grid-template-columns:minmax(0,1fr); gap:26px; min-width:0}
+.doc-k{margin:0; font-family:var(--sans); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.doc-t{font-family:var(--serif); font-size:clamp(21px,2.8vw,26px); line-height:1.25; margin:-18px 0 0; text-wrap:balance}
+.doc-dat{margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border:1px solid var(--rule)}
+.doc-dat div{padding:9px 12px; border-bottom:1px solid var(--rule); min-width:0}
+.doc-dat div:nth-child(odd){border-right:1px solid var(--rule)}
+.doc-dat dt{font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+.doc-dat dd{margin:2px 0 0; font-size:14px}
+.doc .sec h3{font-family:var(--serif); font-size:16.5px; margin:16px 0 6px}
+.doc .sec p{font-family:var(--serif); font-size:16px; line-height:1.6}
+.doc .steps-list li, .doc .rubt{background:var(--sunk)}
+.rubt td{vertical-align:top}
+@media (max-width:640px){.doc{padding:18px 16px} .doc-dat{grid-template-columns:1fr} .doc-dat div:nth-child(odd){border-right:0}}
+.note{font-size:13px; color:var(--muted); max-width:70ch}
+
+/* mesa */
+.bar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:18px}
+.seg{display:inline-flex; background:var(--card); border:1px solid var(--rule-2); border-radius:8px; padding:3px}
+.seg button{border:0; background:transparent; padding:7px 12px; border-radius:6px; font-size:13.5px; color:var(--ink-2); font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--rojo); color:#fff}
+.btn{border:1px solid var(--rule-2); background:var(--card); color:var(--ink); padding:9px 14px; border-radius:8px; font-weight:600; font-size:13.5px}
+.btn.primary{background:var(--piz); color:var(--piz-ink); border-color:var(--piz)}
+.btn[aria-pressed="true"]{background:var(--piz-soft)}
+.bar .sp{flex:1}
+.pool{font-size:12.5px; color:var(--muted)}
+.banco{background:var(--card); border:1px solid var(--rule); padding:16px; margin-bottom:18px; display:grid; gap:14px}
+.grp h3{margin:0 0 6px; font-size:12.5px; font-weight:700; color:var(--c); letter-spacing:.04em}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{border:1px solid var(--rule); background:var(--paper); padding:5px 9px; border-radius:6px; font-size:12.5px; color:var(--ink); display:inline-flex; gap:7px; align-items:baseline; max-width:100%}
+.chip code{font-family:var(--mono); font-weight:700; color:var(--c); font-size:11.5px}
+.chip[aria-current="true"]{background:var(--c); color:#fff; border-color:var(--c)} .chip[aria-current="true"] code{color:#fff}
+.mesa{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:22px; align-items:start}
+.lab{font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+
+/* tarjeta impresa */
+.tcard{display:flex; background:var(--card); border:1px solid var(--rule-2); box-shadow:0 10px 30px -18px rgba(0,0,0,.35); min-width:0}
+.tcard.roja{border:5px solid var(--rojo)}
+.tcard .side{width:34px; background:var(--c); color:#fff; display:flex; align-items:center; justify-content:center; flex:none}
+.tcard .side span{transform:rotate(-90deg); white-space:nowrap; font-weight:700; font-size:12px; letter-spacing:.25em}
+.tcard .body{padding:18px 20px; min-width:0; flex:1}
+.tcard .top{display:flex; gap:12px; align-items:center; border-bottom:2px solid var(--c); padding-bottom:10px; margin-bottom:12px}
+.tcard .code{font-family:var(--mono); font-size:26px; font-weight:700; color:var(--c); line-height:1}
+.tcard .meta{font-size:12px; color:var(--ink-2); line-height:1.35; font-weight:600}
+.tcard .meta em{font-style:normal; font-weight:400; color:var(--muted)}
+.tcard h2{font-family:var(--serif); font-size:clamp(20px,2.3vw,24px); margin:0 0 10px; line-height:1.2; text-wrap:balance}
+.tcard .cons{font-family:var(--serif); font-size:16px; line-height:1.6; margin:0 0 14px}
+.tcard .teo{border:1.5px solid var(--c); border-radius:6px; padding:10px 12px; margin-bottom:12px; font-family:var(--serif); font-size:15px; line-height:1.5}
+.tcard .teo small{display:block; font-family:var(--sans); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--c); font-weight:700; margin-bottom:4px}
+.tcard .temas{font-size:12px; color:var(--muted)}
+
+.crono{margin-top:18px; background:var(--card); border:1px solid var(--rule); padding:14px 16px}
+.crono ol{list-style:none; padding:0; margin:0 0 10px; display:grid; gap:4px}
+.crono li button{width:100%; display:grid; grid-template-columns:24px 1fr; gap:10px; border:1px solid transparent; background:transparent; padding:7px 8px; text-align:left; color:var(--ink); border-radius:6px; align-items:baseline}
+.crono li button[aria-expanded="true"]{background:var(--sunk); border-color:var(--rule)}
+.crono .n{font-family:var(--mono); font-weight:700; color:var(--muted)}
+.crono .t{font-size:14px; font-weight:600}
+.crono .det{grid-column:2/-1; font-size:13px; color:var(--ink-2); font-weight:400}
+.crono button[aria-expanded="false"] .det{display:none}
+.nota-tiempo{border-top:1px dashed var(--rule-2); padding-top:10px; margin:10px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5}
+
+/* tribunal */
+.trib{background:var(--panel); border:1px solid var(--rule); border-top:6px solid var(--rojo); padding:18px 20px; display:grid; gap:18px; min-width:0}
+.trib .hd{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:baseline}
+.trib .hd b{font-size:15px}
+.stamp{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--rojo); border:1.5px solid var(--rojo); padding:2px 8px; border-radius:4px}
+.trib ul{margin:0; padding-left:18px} .trib li{margin-bottom:4px; color:var(--ink-2)}
+.qg h4{margin:10px 0 4px; font-size:12.5px; color:var(--ink)}
+.qg h4 span{font-family:var(--mono); color:var(--muted); font-weight:500}
+.qg ol{margin:0; padding-left:22px} .qg li{margin-bottom:6px; color:var(--ink-2); font-family:var(--serif); font-size:15px}
+.art{background:var(--card); border-left:4px solid var(--c); padding:10px 12px; font-family:var(--serif); font-size:15px}
+.art small{display:block; font-family:var(--sans); font-size:11.5px; color:var(--muted); margin-top:6px}
+.key{background:var(--card); border:1px dashed var(--rule-2); padding:10px 12px; font-size:13.5px; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.key small{display:block; color:var(--muted); font-size:11.5px; margin-top:6px}
+.rub{display:grid; gap:8px}
+.crit{background:var(--card); border:1px solid var(--rule)}
+.crit .ch{display:flex; gap:10px; padding:8px 12px; align-items:center; border-bottom:1px solid var(--rule)}
+.crit .ch b{flex:1; font-size:13.5px}
+.crit .ch span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.crit .ch strong{font-family:var(--mono); font-size:15px; min-width:36px; text-align:right}
+.lv{display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+.lv button{border:0; border-right:1px solid var(--rule); background:var(--card); text-align:left; padding:9px 11px; color:var(--ink-2); font-size:12.5px; line-height:1.4}
+.lv button:last-child{border-right:0}
+.lv button small{display:block; font-weight:700; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:3px}
+.lv button[aria-pressed="true"]{background:var(--piz-soft); color:var(--ink)}
+.lv button[aria-pressed="true"] small{color:var(--ink)}
+.total{display:flex; align-items:baseline; gap:10px; border-top:2px solid var(--ink); padding-top:10px; flex-wrap:wrap}
+.total .v{font-family:var(--mono); font-size:30px; font-weight:700}
+.total .l{flex:1; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.linkbtn{border:0; background:none; color:var(--muted); text-decoration:underline; font-size:12.5px; padding:0}
+.paneswitch{display:none; margin-bottom:12px}
+footer{border-top:1px solid var(--rule); margin-top:40px; padding-top:16px; font-size:12px; color:var(--muted)}
+
+@media (max-width:1000px){
+  .mesa{grid-template-columns:1fr}
+  .paneswitch{display:inline-flex}
+  .mesa[data-pane="est"] .trib{display:none}
+  .mesa[data-pane="trib"] .estcol{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:16px}
+  .boxes{grid-template-columns:1fr}
+  .lv{grid-template-columns:1fr} .lv button{border-right:0; border-bottom:1px solid var(--rule)}
+  .tcard .body{padding:14px}
+  .steps-list li{grid-template-columns:26px 1fr}
+}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="inst">Universidad Tecnológica Nacional · Facultad Regional San Rafael · Departamento de Materias Básicas</div>
+    <h1><small>Álgebra y Geometría Analítica</small>Examen Final Oral Integrador</h1>
+    <nav class="views" role="tablist" aria-label="Vistas">
+      <button role="tab" id="tab-proy" aria-selected="true" data-v="proy">El protocolo</button>
+      <button role="tab" id="tab-mesa" aria-selected="false" data-v="mesa">Mesa de examen</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="v-proy" class="proj" role="tabpanel" aria-labelledby="tab-proy">
+  <p class="lede">El estudiante extrae una tarjeta con una <b>situación problema o consigna</b> y un <b>resultado teórico</b> que debe enunciar y fundamentar. El tribunal conduce una entrevista estructurada con preguntas escritas de antemano, formula una pregunta integradora de otro eje y califica con una rúbrica única de 10 puntos.</p>
+
+  <article class="doc" aria-labelledby="doc-t">
+    <p class="doc-k">Consejo Departamental de Materias Básicas · Álgebra y Geometría Analítica</p>
+    <h2 class="doc-t" id="doc-t">Protocolo y banco de tarjetas para el Examen Final Oral Integrador</h2>
+    <dl class="doc-dat">
+      <div><dt>Asignatura</dt><dd>Álgebra y Geometría Analítica (primer año, Ciencias Básicas)</dd></div>
+      <div><dt>Asunto principal</dt><dd>Aprobación del protocolo y del Banco Oficial de Tarjetas</dd></div>
+      <div><dt>Población destinataria</dt><dd>Estudiantes en condición de regularidad</dd></div>
+      <div><dt>Instrumento de registro</dt><dd>Ficha Individual de Evaluación FI-AGA-01</dd></div>
+    </dl>
+
+    <section class="sec">
+      <h2>1. Marco institucional y fundamentación académica</h2>
+      <p>El presente proyecto establece el procedimiento, el instrumento de calificación y el banco de tarjetas del Examen Final Oral Integrador de Álgebra y Geometría Analítica. Se apoya en los resultados de aprendizaje del Plan Anual de Actividades Académicas 2026 de la asignatura y en su enfoque por competencias: identificar, formular y resolver problemas (CT1), utilizar técnicas y herramientas de la ingeniería (CT4) y comunicarse con efectividad (CS2).</p>
+      <h3>1.1. Revalorización de la condición de regularidad</h3>
+      <p>La regularidad certifica que el estudiante acreditó durante el cursado la resolución operativa: cálculo matricial, escalonamiento de sistemas, operaciones con vectores y reducción de ecuaciones de cónicas y cuádricas. El examen final se orienta, por lo tanto, a la fundamentación teórica, la modelización y la integración de los modelos matriciales, vectoriales, lineales y geométricos del programa.</p>
+      <h3>1.2. Banco Oficial de Tarjetas</h3>
+      <p>Se reemplazan las modalidades tradicionales de tema al azar del programa o de examen consensuado entre los profesores por un Banco Oficial de Tarjetas. Cada tarjeta combina una situación problema o una consigna matemática con un resultado teórico que el estudiante debe enunciar y fundamentar. La estructura común garantiza la equidad entre mesas y hace explícito qué se evalúa.</p>
+      <h3>1.3. Viabilidad operativa</h3>
+      <p>El protocolo fija una secuencia única de instancias para todos los estudiantes. Los tiempos de la organización previa y de la entrevista los coordina el tribunal examinador.</p>
+    </section>
+
+    <section class="sec">
+      <h2>2. Estructura y procedimiento operativo del examen</h2>
+      <p>El examen se desarrolla en cinco etapas obligatorias:</p>
+      <ol class="steps-list" id="steps-proy"></ol>
+      <p class="note">Durante la organización se pueden usar calculadora, GeoGebra y software de cálculo simbólico, siempre que el procedimiento quede explícito.</p>
+    </section>
+
+    <section class="sec">
+      <h2>3. Sistema de calificación y rúbrica institucional</h2>
+      <p>La evaluación se rige por una rúbrica analítica de diez (10) puntos distribuidos en cuatro criterios:</p>
+      <div class="tablewrap"><table class="rubt" id="rubt"></table></div>
+      <p class="note" style="margin-top:10px">Cada criterio se califica en tres niveles: Logrado (puntaje completo), Parcialmente logrado (la mitad) y No logrado (cero). El resultado se asienta en la Ficha Individual de Evaluación FI-AGA-01.</p>
+    </section>
+  </article>
+
+  <section class="sec">
+    <h2>Criterios de diseño</h2>
+    <div class="boxes">
+      <div class="box"><b>Coherencia con la enseñanza</b><span>Las consignas tienen el formato y el nivel de los trabajos prácticos y de la evaluación integradora de la asignatura.</span></div>
+      <div class="box"><b>Fundamentación teórica</b><span>Cada tarjeta exige enunciar y justificar un teorema, una propiedad o una definición vinculados con la consigna.</span></div>
+      <div class="box"><b>Equidad y cobertura</b><span>Estructura, rúbrica y preguntas comunes; seis tarjetas por eje y seis tarjetas rojas por carrera.</span></div>
+      <div class="box"><b>Viabilidad</b><span>Secuencia única para todos los estudiantes; los tiempos de cada instancia los coordina el tribunal.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Banco de tarjetas</h2>
+    <p id="banco-txt"></p>
+    <div class="comp" id="comp"></div>
+  </section>
+
+  <p><button class="cta" id="go-mesa">Abrir la mesa de examen →</button></p>
+  <p class="note">Borrador para revisión de la cátedra. Las claves de resolución son valores de referencia para el tribunal y no se entregan al estudiante.</p>
+</section>
+
+<section id="v-mesa" role="tabpanel" aria-labelledby="tab-mesa" hidden>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Carrera del estudiante" id="carreras"></div>
+    <button class="btn primary" id="extraer">Sortear tarjeta</button>
+    <button class="btn" id="ver-banco" aria-pressed="false">Ver banco completo</button>
+    <span class="sp"></span>
+    <span class="pool" id="pool"></span>
+  </div>
+  <div class="banco" id="banco" hidden></div>
+
+  <div class="seg paneswitch" role="group" aria-label="Vista">
+    <button aria-pressed="true" data-p="est">Estudiante</button>
+    <button aria-pressed="false" data-p="trib">Tribunal</button>
+  </div>
+
+  <div class="mesa" id="mesa" data-pane="est">
+    <div class="estcol">
+      <p class="lab">Lo que recibe el estudiante</p>
+      <article class="tcard" id="tcard">
+        <div class="side"><span id="tc-side"></span></div>
+        <div class="body">
+          <div class="top"><span class="code" id="tc-code"></span><span class="meta" id="tc-meta"></span></div>
+          <h2 id="tc-title"></h2>
+          <p class="cons" id="tc-cons"></p>
+          <div class="teo"><small>Resultado teórico a fundamentar</small><span id="tc-teo"></span></div>
+          <div class="temas" id="tc-temas"></div>
+        </div>
+      </article>
+      <div class="crono">
+        <p class="lab">Procedimiento del examen</p>
+        <ol id="crono"></ol>
+        <p class="nota-tiempo">Los tiempos de cada instancia los coordina el tribunal examinador al inicio de la mesa.</p>
+      </div>
+    </div>
+
+    <aside class="trib">
+      <div class="hd"><b>Panel del tribunal</b><span class="stamp">No se entrega</span></div>
+      <div><p class="lab">Capacidades a verificar</p><ul id="tr-cap"></ul></div>
+      <div class="qg"><p class="lab">Preguntas guía · Paso 3</p><div id="tr-q"></div></div>
+      <div><p class="lab">Pregunta integradora · Paso 4</p><div class="art" id="tr-art"></div></div>
+      <div><p class="lab">Clave de resolución</p><div class="key" id="tr-key"></div></div>
+      <div>
+        <p class="lab">Rúbrica · Ficha FI-AGA-01</p>
+        <div class="rub" id="rub"></div>
+        <div class="total" style="margin-top:12px"><span class="l">Nota</span><span class="v" id="tot">—</span><span>/ 10</span><button class="linkbtn" id="limpiar">Limpiar</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>UTN Facultad Regional San Rafael · Departamento de Materias Básicas · Álgebra y Geometría Analítica · Examen Final Oral Integrador. Versión 1.0, borrador para revisión de la cátedra.</footer>
+</main>
+
+<script src="cards.js"></script>
+<script>
+(function(){
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt=v=>String(v).replace(".",",");
+const byId=id=>TARJETAS.find(t=>t.id===id);
+const G=t=>t.eje;
+let carrera="SIS", actual=byId("AG-28"), paso=2, scores={};
+try{ const c=localStorage.getItem("aga-car"); if(c && CARRERAS[c]) carrera=c; }catch(e){}
+
+/* protocolo */
+const PASOS_TXT={1:"El estudiante se presenta ante el tribunal, acredita su identidad y extrae una tarjeta al azar del Banco Oficial: las tarjetas generales y las tarjetas rojas de su carrera.",
+ 2:"En una mesa auxiliar analiza la consigna, plantea el modelo (vectores, matrices, sistemas o ecuaciones de lugares geométricos), desarrolla las deducciones teóricas, grafica en borrador y estructura su exposición.",
+ 3:"Expone ante el tribunal la solución y la fundamentación teórica de su tarjeta. El tribunal conduce la entrevista con las preguntas guía y evalúa el rigor en la notación vectorial y matricial, la precisión de las justificaciones y la interpretación geométrica de los resultados.",
+ 4:"Finalizada la exposición, el tribunal formula al menos una pregunta conceptual que vincula el tema expuesto con un eje distinto del programa (por ejemplo, relacionar la rotación que elimina el término rectangular de una cónica con los autovalores de una matriz simétrica).",
+ 5:"El tribunal delibera, consigna los puntajes en la rúbrica institucional, asienta el resultado en la Ficha Individual de Evaluación FI-AGA-01 y firma el acta."};
+$("#steps-proy").innerHTML=PROTOCOLO.map(p=>`<li><span class="n">${p.paso}</span><span><b>${esc(p.titulo)}</b><span>${esc(PASOS_TXT[p.paso]||p.estudiante)}</span></span></li>`).join("");
+const NGEN=TARJETAS.filter(t=>t.eje!=="R").length, NROJ=TARJETAS.length-NGEN;
+$("#banco-txt").textContent=`${TARJETAS.length} tarjetas: ${NGEN} generales, seis por cada uno de los siete ejes del programa, y ${NROJ} tarjetas rojas de especialidad, seis por carrera, que integran dos o tres ejes. Cada estudiante extrae del banco de su carrera: ${NGEN} generales y 6 rojas, ${NGEN+6} tarjetas. Toda tarjeta combina una consigna con un resultado teórico a fundamentar; la pregunta integradora procede siempre de otro eje.`;
+$("#comp").innerHTML=Object.entries(EJES).map(([k,e])=>`<div data-g="${k}"><small>EJE ${k} · ${TARJETAS.filter(t=>t.eje===k).length} TARJETAS</small><b>${esc(e.nombre)}</b><em>${esc(e.temas_plan)}</em></div>`).join("")
+ + Object.entries(CARRERAS).map(([k,c])=>`<div data-g="R"><small>${c.pref} · 6 TARJETAS ROJAS</small><b>${esc(c.nombre)}</b><em>Integran dos o tres ejes</em></div>`).join("");
+$("#rubt").innerHTML=`<thead><tr><th>Criterio de evaluación</th><th>Puntaje máx.</th><th>Nivel excelente / adecuado</th><th>Nivel insuficiente</th></tr></thead><tbody>`+
+ RUBRICA.map(c=>`<tr><td><b>${esc(c.criterio)}</b></td><td class="n">${c.puntaje}</td><td>${esc(c.logrado)}</td><td>${esc(c.nologrado)}</td></tr>`).join("")+`</tbody>`;
+
+/* carreras y banco */
+$("#carreras").innerHTML=Object.entries(CARRERAS).map(([k,c])=>`<button data-c="${k}" aria-pressed="${k===carrera}">${esc(c.corto)}</button>`).join("");
+$("#carreras").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; carrera=b.dataset.c;
+  try{localStorage.setItem("aga-car",carrera)}catch(err){}
+  $$("#carreras button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); pintarPool();});
+function pintarPool(){ const ng=TARJETAS.filter(t=>t.eje!=="R").length; $("#pool").textContent=`Banco de ${CARRERAS[carrera].corto}: ${ng} generales + 6 rojas = ${ng+6} tarjetas`; }
+pintarPool();
+const grupos=[...Object.keys(EJES).map(k=>({g:k, t:`Eje ${k} · ${EJES[k].nombre}`, ts:TARJETAS.filter(x=>x.eje===k)})),
+  ...Object.entries(CARRERAS).map(([k,c])=>({g:"R", t:`Tarjetas rojas · ${c.nombre}`, ts:TARJETAS.filter(x=>x.carrera===k)}))];
+$("#banco").innerHTML=grupos.map(g=>`<div class="grp" data-g="${g.g}"><h3>${esc(g.t)}</h3><div class="chips">${g.ts.map(t=>`<button class="chip" data-g="${g.g}" data-id="${t.id}" aria-current="false"><code>${t.id}</code>${esc(t.titulo)}</button>`).join("")}</div></div>`).join("");
+$("#banco").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b) elegir(b.dataset.id);});
+$("#ver-banco").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-pressed")==="true"; e.currentTarget.setAttribute("aria-pressed",String(!on)); $("#banco").hidden=on;});
+$("#extraer").addEventListener("click",()=>{const pool=TARJETAS.filter(t=>t.eje!=="R"||t.carrera===carrera); let t; do{t=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&t.id===actual.id); elegir(t.id);});
+
+/* procedimiento */
+function pintarCrono(){
+  $("#crono").innerHTML=PROTOCOLO.map(p=>`<li><button data-p="${p.paso}" aria-expanded="${p.paso===paso}"><span class="n">${p.paso}</span><span class="t">${esc(p.titulo)}</span><span class="det">${esc(p.estudiante)}</span></button></li>`).join("");
+}
+$("#crono").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; paso=+b.dataset.p; pintarCrono();});
+/* rúbrica */
+function pintarRub(){
+  $("#rub").innerHTML=RUBRICA.map(c=>{const s=scores[c.id];
+    return `<div class="crit" data-c="${c.id}"><div class="ch"><b>${esc(c.criterio)}</b><span>máx. ${c.puntaje}</span><strong>${s?fmt(s.v):"—"}</strong></div>
+    <div class="lv">${NIVELES.map(n=>`<button data-n="${n.id}" aria-pressed="${!!(s&&s.n===n.id)}"><small>${esc(n.nombre)} · ${fmt(c.puntaje*n.factor)}</small>${esc(c[n.id])}</button>`).join("")}</div></div>`;}).join("");
+  const k=Object.values(scores); $("#tot").textContent=k.length?fmt(k.reduce((a,s)=>a+s.v,0)):"—";
+}
+$("#rub").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; const id=b.closest(".crit").dataset.c, n=b.dataset.n;
+  const c=RUBRICA.find(x=>x.id===id), f=NIVELES.find(x=>x.id===n).factor;
+  if(scores[id]&&scores[id].n===n) delete scores[id]; else scores[id]={n, v:c.puntaje*f}; pintarRub();});
+$("#limpiar").addEventListener("click",()=>{scores={}; pintarRub();});
+
+/* tarjeta */
+function elegir(id){actual=byId(id)||actual; scores={}; paso=2; render();}
+function render(){
+  const t=actual, g=G(t), roja=g==="R";
+  $("#tcard").setAttribute("data-g",g); $("#tcard").classList.toggle("roja",roja);
+  $(".trib").setAttribute("data-g",g);
+  $("#tc-side").textContent=roja?`ROJA · ${CARRERAS[t.carrera].corto.toUpperCase()}`:`EJE ${g}`;
+  $("#tc-code").textContent=t.id;
+  $("#tc-meta").innerHTML=roja?`Tarjeta roja · ${esc(CARRERAS[t.carrera].nombre)}<br><em>Integra ejes ${t.integra.join(", ")}</em>`:`Eje ${g} · ${esc(EJES[g].nombre)}<br><em>${esc(t.tipo)}</em>`;
+  $("#tc-title").textContent=t.titulo;
+  $("#tc-cons").textContent=t.consigna;
+  $("#tc-teo").innerHTML=`<b>${esc(t.teorema.nombre)}.</b> ${esc(t.teorema.consigna)}`;
+  $("#tc-temas").textContent="Temas: "+t.temas.join(" · ");
+  $("#tr-cap").innerHTML=t.capacidades.map(x=>`<li>${esc(x)}</li>`).join("");
+  let n=0; $("#tr-q").innerHTML=RUBRICA.map(c=>{const qs=t.preguntas.filter(q=>q.c===c.id); if(!qs.length) return "";
+    return `<h4>${esc(c.criterio)} <span>· ${c.puntaje} ${c.puntaje>1?"puntos":"punto"}</span></h4><ol start="${n+1}">${qs.map(q=>{n++; return `<li>${esc(q.t)}</li>`}).join("")}</ol>`;}).join("");
+  const ae=EJES[t.articulacion.eje];
+  $("#tr-art").setAttribute("data-g",t.articulacion.eje);
+  $("#tr-art").innerHTML=`${esc(t.articulacion.t)}<small>Procede del eje ${t.articulacion.eje} · ${esc(ae.nombre)}</small>`;
+  $("#tr-key").innerHTML=esc(t.clave)+(t.ref?`<small>Referencia: ${esc(t.ref)}</small>`:"");
+  $$(".chip").forEach(c=>c.setAttribute("aria-current",String(c.dataset.id===t.id)));
+  pintarCrono(); pintarRub();
+}
+
+/* vistas */
+function ver(v,save){const m=v==="mesa"; $("#v-proy").hidden=m; $("#v-mesa").hidden=!m;
+  $$(".views button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
+  if(save){try{localStorage.setItem("aga-vista",v)}catch(e){} try{history.replaceState(null,"","#"+v)}catch(e){}}}
+$$(".views button").forEach(b=>b.addEventListener("click",()=>ver(b.dataset.v,true)));
+$("#go-mesa").addEventListener("click",()=>{ver("mesa",true); window.scrollTo({top:0,behavior:"smooth"});});
+$$(".paneswitch button").forEach(b=>b.addEventListener("click",()=>{$$(".paneswitch button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); $("#mesa").dataset.pane=b.dataset.p;}));
+let ini="proy"; const hs=(location.hash||"").slice(1);
+if(hs==="proy"||hs==="mesa") ini=hs; else {try{const s=localStorage.getItem("aga-vista"); if(s==="proy"||s==="mesa") ini=s;}catch(e){}}
+ver(ini,false);
+render();
+})();
+</script>
+
+</body></html>
